@@ -75,9 +75,8 @@
   gap: var(--s2);
   padding: 8px 14px;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(38, 66, 76, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(6px);
   font-size: 0.875rem;
   font-weight: 600;
 }

@@ -17,7 +17,7 @@ src/
   app/          Routes: /, /packages, /packages/[slug], /policies/[slug]; server action in actions/
   components/   layout/ home/ packages/ package-details/ inquiry/ ui/
   data/         All content: packages, itineraries, policies, homepage, contact details
-  hooks/        Language, currency, wishlist and account (saved in the browser)
+  hooks/        Language, currency and account (saved in the browser)
   i18n/         English and Arabic strings
   lib/          Search, pricing and date helpers
   styles/       One stylesheet per section, imported in order by app/globals.css

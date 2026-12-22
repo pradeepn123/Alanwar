@@ -7,17 +7,17 @@ import { useLanguage } from '@/hooks/use-preferences';
 
 const WORD_MS = 2600;
 
-export function HeroRotator() {
+export function HeroRotator({ paused }: { paused: boolean }) {
   const { language } = useLanguage();
   const reducedMotion = useReducedMotion();
   const [step, setStep] = useState(0);
   const words = heroWords[language];
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || paused) return;
     const timer = setInterval(() => setStep((current) => current + 1), WORD_MS);
     return () => clearInterval(timer);
-  }, [reducedMotion]);
+  }, [reducedMotion, paused]);
 
   const current = step % words.length;
   const previous = step > 0 ? (step - 1) % words.length : -1;

@@ -32,7 +32,7 @@
 .btn-outline { border-color: var(--line); color: var(--ink); background: #fff; }
 .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
 
-.btn-ghost-light { border-color: rgba(255, 255, 255, 0.45); color: #fff; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(6px); }
+.btn-ghost-light { border-color: rgba(255, 255, 255, 0.45); color: #fff; background: rgba(255, 255, 255, 0.12); }
 .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.18); border-color: #fff; }
 
 .btn-wa { background: #25d366; color: #ffffff; }

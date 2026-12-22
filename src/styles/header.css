@@ -45,8 +45,7 @@
 
 .navbar {
   height: var(--nav-h);
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: saturate(160%) blur(14px);
+  background: #fff;
   border-bottom: 1px solid var(--line);
   transition: background 0.35s, border-color 0.35s, box-shadow 0.35s;
 }
@@ -114,12 +113,10 @@
 /* Transparent header over hero (home page) */
 .site-header--overlay:not(.is-scrolled):not(.menu-open) .navbar {
   background: transparent;
-  backdrop-filter: none;
   border-color: rgba(255, 255, 255, 0.14);
 }
 .site-header--overlay:not(.is-scrolled):not(.menu-open) .topbar {
-  background: rgba(7, 31, 40, 0.35);
-  backdrop-filter: blur(8px);
+  background: rgba(7, 31, 40, 0.45);
 }
 .site-header--overlay:not(.is-scrolled):not(.menu-open) .logo-white { opacity: 1; }
 .site-header--overlay:not(.is-scrolled):not(.menu-open) .logo-color { opacity: 0; }

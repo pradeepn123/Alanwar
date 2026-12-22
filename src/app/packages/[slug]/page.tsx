@@ -6,7 +6,6 @@ import { Gallery } from '@/components/package-details/Gallery';
 import { packageTabs } from '@/components/package-details/packageTabs';
 import { ShareButton } from '@/components/package-details/ShareButton';
 import { PackageCard } from '@/components/packages/PackageCard';
-import { WishlistButton } from '@/components/packages/WishlistButton';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Icon } from '@/components/ui/Icon';
 import { SectionHead } from '@/components/ui/SectionHead';
@@ -48,7 +47,6 @@ export default async function PackagePage({ params }: PageProps<'/packages/[slug
           </div>
           <div className="detail-actions">
             <ShareButton title={pkg.title} />
-            <WishlistButton slug={pkg.slug} className="icon-btn" />
           </div>
         </div>
 
@@ -67,7 +65,7 @@ export default async function PackagePage({ params }: PageProps<'/packages/[slug
           />
           <div className="pkg-grid">
             {getRelatedPackages(pkg.slug).map((related, i) => (
-              <PackageCard key={related.slug} pkg={related} footer="price" position={i} />
+              <PackageCard key={related.slug} pkg={related} position={i} />
             ))}
           </div>
         </section>

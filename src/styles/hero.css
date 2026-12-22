@@ -26,6 +26,8 @@
 }
 .hero-slide.is-active { opacity: 1; }
 .hero-slide.is-active img { animation: kenburns 9s linear forwards; }
+/* Nothing moves while the hero is scrolled out of view. */
+.hero.is-offscreen *, .hero.is-offscreen *::after { animation-play-state: paused; }
 @keyframes kenburns {
   from { transform: scale(1.12) translate3d(0, 0, 0); }
   to { transform: scale(1.02) translate3d(-1%, -1%, 0); }
@@ -60,9 +62,8 @@
   gap: var(--s3);
   padding: 6px 16px 6px 6px;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(38, 66, 76, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(10px);
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -191,9 +192,8 @@
   position: relative;
   padding: var(--s3);
   border-radius: var(--r-lg);
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(24, 58, 70, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(18px) saturate(140%);
   box-shadow: var(--shadow-lg);
 }
 .hf-media { position: relative; height: 170px; border-radius: 16px; overflow: hidden; }
@@ -204,8 +204,7 @@
   inset-inline-start: 12px;
   padding: 5px 12px;
   border-radius: var(--r-pill);
-  background: rgba(7, 31, 40, 0.65);
-  backdrop-filter: blur(6px);
+  background: rgba(7, 31, 40, 0.75);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;

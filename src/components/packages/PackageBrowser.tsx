@@ -84,7 +84,7 @@ export function PackageBrowser({ packages, searchable, initialQuery = '', initia
       )}
       {results.length > 0 ? (
         <div className="pkg-grid">
-          {results.map((pkg, i) => <PackageCard key={pkg.slug} pkg={pkg} footer="itinerary" position={i} />)}
+          {results.map((pkg, i) => <PackageCard key={pkg.slug} pkg={pkg} position={i} />)}
         </div>
       ) : (
         <div className="empty-state">

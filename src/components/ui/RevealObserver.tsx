@@ -18,7 +18,8 @@ export function RevealObserver() {
           visibility.unobserve(entry.target);
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      // Start just before the element scrolls in, so it is not blank when it arrives.
+      { rootMargin: '0px 0px 200px 0px' },
     );
 
     const scan = () => {

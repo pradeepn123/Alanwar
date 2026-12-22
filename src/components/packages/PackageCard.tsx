@@ -1,19 +1,16 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from '@/components/ui/Icon';
-import { Price } from '@/components/ui/Price';
 import { T } from '@/components/ui/T';
 import type { HolidayPackage } from '@/data/package-types';
 import { packageHref, shortDuration } from '@/lib/packages';
 
 type PackageCardProps = {
   pkg: HolidayPackage;
-  /** `itinerary` shows a button in the footer, `price` shows the starting price. */
-  footer: 'itinerary' | 'price';
   position?: number;
 };
 
-export function PackageCard({ pkg, footer, position = 0 }: PackageCardProps) {
+export function PackageCard({ pkg, position = 0 }: PackageCardProps) {
   const href = packageHref(pkg.slug);
   return (
     <article className={`pkg-card reveal reveal-d${position % 4}`}>
@@ -34,17 +31,7 @@ export function PackageCard({ pkg, footer, position = 0 }: PackageCardProps) {
           <li>{pkg.feature}</li>
         </ul>
         <div className="pkg-foot">
-          {footer === 'itinerary' ? (
-            <Link className="btn btn-primary btn-sm" href={href}><T k="view_itinerary" /> <Icon name="arrow-right" /></Link>
-          ) : (
-            <>
-              <div className="pkg-price">
-                <small><T k="from" /></small>
-                <strong><Price usd={pkg.priceUsd} /></strong> <span><T k="per_person" /></span>
-              </div>
-              <span className="pkg-go"><Icon name="arrow-right" /></span>
-            </>
-          )}
+          <Link className="btn btn-primary btn-sm" href={href}><T k="view_itinerary" /> <Icon name="arrow-right" /></Link>
         </div>
       </div>
     </article>

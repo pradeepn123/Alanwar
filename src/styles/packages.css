@@ -170,26 +170,6 @@
 }
 .pkg-body > .pkg-foot { margin-top: auto; }
 .pkg-incl + .pkg-foot { margin-top: var(--s4); }
-.pkg-price small { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
-.pkg-price strong { font-size: 1.375rem; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
-.pkg-price span { font-size: 0.8125rem; color: var(--muted); }
-.pkg-go {
-  position: relative;
-  z-index: 2;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--teal-50);
-  color: var(--teal);
-  transition: background 0.25s, color 0.25s, transform 0.25s var(--ease);
-}
-.pkg-card:hover .pkg-go { background: var(--teal); color: #fff; transform: rotate(-45deg); }
-[dir='rtl'] .pkg-go i { transform: scaleX(-1); }
-[dir='rtl'] .pkg-card:hover .pkg-go { transform: rotate(45deg); }
-
 .empty-state {
   text-align: center;
   padding: var(--s8) var(--s5);
@@ -203,7 +183,10 @@
 .center-cta { display: flex; justify-content: center; margin-top: var(--s7); }
 
 /* Full-width "View Itinerary" button */
+/* Sits above the title link, which covers the whole card. */
 .pkg-foot .btn {
+  position: relative;
+  z-index: 2;
   width: 100%;
   justify-content: center;
   padding: 11px 18px;

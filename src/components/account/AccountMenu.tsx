@@ -1,20 +1,15 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
-import { packages } from '@/data/packages';
-import { useAccount, useLanguage, useSavedSlugs, type Account } from '@/hooks/use-preferences';
-import { packageHref } from '@/lib/packages';
+import { useAccount, useLanguage, type Account } from '@/hooks/use-preferences';
 
 export function AccountMenu({ account }: { account: Account }) {
   const { setAccount } = useAccount();
-  const { slugs } = useSavedSlugs();
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const displayName = account.name || account.email.split('@')[0];
-  const saved = packages.filter((pkg) => slugs.includes(pkg.slug));
 
   useEffect(() => {
     if (!open) return;
@@ -39,13 +34,6 @@ export function AccountMenu({ account }: { account: Account }) {
       {open && (
         <div className="account-menu">
           <div className="account-head"><strong>{displayName}</strong><small>{account.email}</small></div>
-          <div className="account-saved">
-            <p><Icon name="heart" /> {t('account_saved')} ({saved.length})</p>
-            {saved.map((pkg) => (
-              <Link key={pkg.slug} href={packageHref(pkg.slug)} onClick={() => setOpen(false)}>{pkg.title}</Link>
-            ))}
-            {saved.length === 0 && <small>{t('account_saved_none')}</small>}
-          </div>
           <button type="button" className="account-signout" onClick={() => setAccount(null)}>
             <Icon name="arrow-right-from-bracket" /> {t('sign_out')}
           </button>

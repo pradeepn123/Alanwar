@@ -42,8 +42,7 @@
   inset-inline-end: var(--s4);
   padding: 5px 12px;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
+  background: rgba(7, 31, 40, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.25);
   font-size: 0.75rem;
   font-weight: 700;

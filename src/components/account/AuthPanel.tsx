@@ -24,7 +24,6 @@ import {
 import { AuthField } from './AuthField';
 
 const benefits: { icon: string; text: TranslationKey }[] = [
-  { icon: 'heart', text: 'auth_benefit_saved' },
   { icon: 'bolt', text: 'auth_benefit_forms' },
   { icon: 'headset', text: 'auth_benefit_support' },
 ];
