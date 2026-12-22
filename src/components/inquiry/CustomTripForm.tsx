@@ -1,41 +1,57 @@
 'use client';
 
 import { useState } from 'react';
-import { TravellerSteppers } from '@/components/search/TravellerSteppers';
 import { DatePicker } from '@/components/ui/DatePicker';
 import { useAccount, useLanguage } from '@/hooks/use-preferences';
 import { useTrip } from '@/hooks/use-trip';
 import { formatMonth } from '@/lib/dates';
-import { describeTravellers } from '@/lib/travellers';
+import { countTravellers, describeTravellers, MAX_TRAVELLERS } from '@/lib/travellers';
 import { InquiryForm } from './InquiryForm';
 
 export function CustomTripForm({ packageName }: { packageName: string }) {
   const { language, t } = useLanguage();
   const { trip } = useTrip();
   const { account } = useAccount();
+  const [accountFirst = '', ...accountRest] = account?.name.split(' ') ?? [];
+  const [name, setName] = useState({ first: accountFirst, last: accountRest.join(' ') });
   const [travelDate, setTravelDate] = useState('');
+
+  const tripTotal = trip.adults + trip.children;
+  const [chosenTotal, setChosenTotal] = useState<number | null>(null);
+  const total = chosenTotal ?? tripTotal;
+  // Keep the adult/child split from the search panel unless the visitor picks another number.
+  const travellers = total === tripTotal ? describeTravellers(trip) : countTravellers(total);
+
   return (
     <>
-      <h3>{t('plan_title')}</h3>
+      <h3>{t('inquiry_title')}</h3>
       <p className="modal-sub">{t('plan_sub')}</p>
-      <InquiryForm packageName={packageName} submitLabel={t('request_quote')} successTitle="Shukran! Request received">
+      <InquiryForm packageName={packageName} submitLabel={t('inquiry_submit')} successTitle="Shukran! Inquiry received">
+        <input type="hidden" name="name" value={`${name.first} ${name.last}`} />
+        <input type="hidden" name="travellers" value={travellers} />
         <div>
           <label htmlFor="inqPackage">{t('f_package')}</label>
           <input className="input" id="inqPackage" value={packageName} readOnly />
         </div>
         <div className="form-row">
           <div>
-            <label htmlFor="inqName">{t('f_name')}</label>
-            <input className="input" id="inqName" name="name" defaultValue={account?.name} placeholder="Your full name" autoComplete="name" required data-autofocus />
+            <label htmlFor="inqFirst">{t('f_first_name')}</label>
+            <input className="input" id="inqFirst" placeholder={t('f_first_name')} autoComplete="given-name" required data-autofocus value={name.first} onChange={(e) => setName({ ...name, first: e.target.value })} />
+          </div>
+          <div>
+            <label htmlFor="inqLast">{t('f_last_name')}</label>
+            <input className="input" id="inqLast" placeholder={t('f_last_name')} autoComplete="family-name" required value={name.last} onChange={(e) => setName({ ...name, last: e.target.value })} />
+          </div>
+        </div>
+        <div className="form-row">
+          <div>
+            <label htmlFor="inqEmail">{t('f_email')}</label>
+            <input className="input" id="inqEmail" name="email" type="email" defaultValue={account?.email} placeholder="you@example.com" autoComplete="email" required />
           </div>
           <div>
             <label htmlFor="inqPhone">{t('f_phone')}</label>
-            <input className="input" id="inqPhone" name="phone" type="tel" placeholder="+968" autoComplete="tel" required />
+            <input className="input" id="inqPhone" name="phone" type="tel" defaultValue={account?.phone} placeholder="+968" autoComplete="tel" required />
           </div>
-        </div>
-        <div>
-          <label htmlFor="inqEmail">{t('f_email')}</label>
-          <input className="input" id="inqEmail" name="email" type="email" defaultValue={account?.email} placeholder="you@example.com" autoComplete="email" required />
         </div>
         <div className="form-row">
           <div>
@@ -49,10 +65,17 @@ export function CustomTripForm({ packageName }: { packageName: string }) {
             )}
           </div>
           <div>
-            <span className="form-label">{t('f_travellers')}</span>
-            <TravellerSteppers />
-            <input type="hidden" name="travellers" value={describeTravellers(trip)} />
+            <label htmlFor="inqTravellers">{t('f_travellers')}</label>
+            <select className="input" id="inqTravellers" value={total} onChange={(e) => setChosenTotal(Number(e.target.value))}>
+              {Array.from({ length: MAX_TRAVELLERS }, (_, i) => (
+                <option key={i} value={i + 1}>{countTravellers(i + 1, language)}</option>
+              ))}
+            </select>
           </div>
+        </div>
+        <div>
+          <label htmlFor="inqMessage">{t('f_description')}</label>
+          <textarea className="input" id="inqMessage" name="message" rows={4} placeholder={t('f_description_ph')} />
         </div>
       </InquiryForm>
     </>

@@ -10,6 +10,7 @@ type AuthFieldProps = {
   value: string;
   onChange: (value: string) => void;
   type?: string;
+  inputMode?: 'numeric';
   autoComplete: string;
   placeholder?: string;
   hint?: string;
@@ -18,7 +19,7 @@ type AuthFieldProps = {
   autoFocusInModal?: boolean;
 };
 
-export function AuthField({ label, name, icon, value, onChange, type = 'text', autoComplete, placeholder, hint, error, action, autoFocusInModal }: AuthFieldProps) {
+export function AuthField({ label, name, icon, value, onChange, type = 'text', inputMode, autoComplete, placeholder, hint, error, action, autoFocusInModal }: AuthFieldProps) {
   const id = useId();
   const note = error ?? hint;
   return (
@@ -30,6 +31,7 @@ export function AuthField({ label, name, icon, value, onChange, type = 'text', a
           id={id}
           name={name}
           type={type}
+          inputMode={inputMode}
           value={value}
           placeholder={placeholder}
           autoComplete={autoComplete}

@@ -29,7 +29,6 @@
   }
   .site-header.menu-open .nav-links { transform: none; opacity: 1; visibility: visible; }
   .nav-links a { padding: var(--s4) var(--s2); border-radius: 0; border-bottom: 1px solid var(--line); color: var(--ink) !important; background: none !important; }
-  .nav-links a.active::after { display: none; }
   .nav-drawer-cta { display: flex; margin-top: var(--s4); }
   .nav-actions { margin-inline-start: auto; }
   .nav-actions .btn-plan { display: none; }

@@ -38,7 +38,6 @@ export default async function PackagesPage({ searchParams }: PageProps<'/package
           <PackageBrowser
             key={`${query}|${category}`}
             packages={packages}
-            cardFooter="price"
             searchable
             initialQuery={query}
             initialCategory={category}

@@ -14,7 +14,7 @@ export function FeaturedPackages() {
           text={<T k="pk_sub" />}
           action={<TextLink href="/packages"><T k="view_all" /></TextLink>}
         />
-        <PackageBrowser packages={packages} cardFooter="itinerary" />
+        <PackageBrowser packages={packages} />
       </div>
     </section>
   );

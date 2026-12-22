@@ -16,7 +16,7 @@ export function CustomTripBanner() {
             <p><T k="cta_sub" /></p>
           </div>
           <div className="btn-row">
-            <InquiryButton className="btn-gold btn-lg"><T k="get_quote" /></InquiryButton>
+            <InquiryButton className="btn-gold btn-lg"><T k="send_inquiry" /></InquiryButton>
             <a href={whatsappUrl()} target="_blank" rel="noopener" className="btn btn-ghost-light btn-lg">
               <Icon name="whatsapp" variant="brands" /> WhatsApp
             </a>

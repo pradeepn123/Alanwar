@@ -23,14 +23,13 @@ const SORTS = {
 
 type PackageBrowserProps = {
   packages: HolidayPackage[];
-  cardFooter: 'itinerary' | 'price';
   /** Adds the search box, sorting and result count. */
   searchable?: boolean;
   initialQuery?: string;
   initialCategory?: Category;
 };
 
-export function PackageBrowser({ packages, cardFooter, searchable, initialQuery = '', initialCategory }: PackageBrowserProps) {
+export function PackageBrowser({ packages, searchable, initialQuery = '', initialCategory }: PackageBrowserProps) {
   const [category, setCategory] = useState<Category | 'all'>(initialCategory ?? 'all');
   const [query, setQuery] = useState(initialQuery);
   const [sort, setSort] = useState<Sort>('recommended');
@@ -85,7 +84,7 @@ export function PackageBrowser({ packages, cardFooter, searchable, initialQuery 
       )}
       {results.length > 0 ? (
         <div className="pkg-grid">
-          {results.map((pkg, i) => <PackageCard key={pkg.slug} pkg={pkg} footer={cardFooter} position={i} />)}
+          {results.map((pkg, i) => <PackageCard key={pkg.slug} pkg={pkg} footer="itinerary" position={i} />)}
         </div>
       ) : (
         <div className="empty-state">

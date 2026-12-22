@@ -104,6 +104,11 @@
 .auth-reveal { width: 48px; height: 100%; color: var(--muted); }
 .auth-reveal:hover { color: var(--teal); }
 .auth-forgot { justify-self: end; margin-top: calc(-1 * var(--s2)); font-size: 0.875rem; font-weight: 700; color: var(--teal-600); }
+.auth-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--s3); }
+.auth-email { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.form-note { padding: var(--s3) var(--s4); border-radius: var(--r-sm); background: var(--teal-50); color: var(--teal-600); font-size: 0.875rem; font-weight: 600; }
+/* Phone numbers and codes read left to right in Arabic too. */
+[dir='rtl'] .auth-input input:is([type='tel'], [inputmode='numeric']) { direction: ltr; text-align: right; }
 .auth-legal { margin-top: var(--s4); font-size: 0.8125rem; color: var(--muted); }
 .auth-legal a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .auth-switch { margin-top: var(--s5); text-align: center; font-size: 0.9375rem; }
@@ -120,6 +125,7 @@
   .auth { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .auth-aside { display: none; }
   .auth-main { padding-block: var(--s6); width: 100%; }
+  .auth-row { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
   .nav-inner { gap: var(--s3); }
   .nav-actions { gap: var(--s2); }
   /* Full-width menu placed under the bar rather than under the button. */

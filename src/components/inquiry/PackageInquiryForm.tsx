@@ -12,12 +12,19 @@ export type TripSelection = Trip & { travelDate: string; totalUsd: number };
 
 const DIAL_CODES = ['+968', '+971', '+974', '+965', '+91'];
 
+/** Splits a saved number for the form. A number from a country not listed is left for the visitor to type. */
+function splitPhone(saved = '') {
+  const code = DIAL_CODES.find((dial) => saved.startsWith(dial));
+  if (code) return { code, number: saved.slice(code.length).trim() };
+  return { code: DIAL_CODES[0], number: saved.startsWith('+') ? '' : saved };
+}
+
 export function PackageInquiryForm({ packageName, trip }: { packageName: string; trip: TripSelection }) {
   const { currency } = useCurrency();
   const { account } = useAccount();
   const [first = '', ...rest] = account?.name.split(' ') ?? [];
   const [name, setName] = useState({ title: 'Mr', first, last: rest.join(' ') });
-  const [phone, setPhone] = useState({ code: DIAL_CODES[0], number: '' });
+  const [phone, setPhone] = useState(() => splitPhone(account?.phone));
   const travellers = describeTravellers(trip);
   const flexibleMonth = trip.month && !trip.travelDate ? formatMonth(trip.month) : '';
   const total = formatPrice(trip.totalUsd, currency);

@@ -80,17 +80,6 @@
 }
 .nav-links a:hover { color: var(--teal); }
 .nav-links a.active { color: var(--teal); }
-.nav-links a.active::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 2px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--gold);
-  transform: translateX(-50%);
-}
 .nav-drawer-cta { display: none; }
 
 .nav-actions { display: flex; align-items: center; gap: var(--s3); }

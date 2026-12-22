@@ -5,7 +5,6 @@ import { Price } from '@/components/ui/Price';
 import { T } from '@/components/ui/T';
 import type { HolidayPackage } from '@/data/package-types';
 import { packageHref, shortDuration } from '@/lib/packages';
-import { WishlistButton } from './WishlistButton';
 
 type PackageCardProps = {
   pkg: HolidayPackage;
@@ -23,7 +22,6 @@ export function PackageCard({ pkg, footer, position = 0 }: PackageCardProps) {
         {pkg.badge && <span className="pkg-badge">{pkg.badge}</span>}
         <span className="pkg-duration"><Icon name="clock" variant="regular" /> {shortDuration(pkg)}</span>
       </Link>
-      <WishlistButton slug={pkg.slug} className="pkg-wish" />
       <div className="pkg-body">
         <div className="pkg-meta">
           <span className="loc"><Icon name="location-dot" /> {pkg.location}</span>
@@ -37,7 +35,7 @@ export function PackageCard({ pkg, footer, position = 0 }: PackageCardProps) {
         </ul>
         <div className="pkg-foot">
           {footer === 'itinerary' ? (
-            <Link className="btn btn-primary btn-sm" href={href}>View Itinerary <Icon name="arrow-right" /></Link>
+            <Link className="btn btn-primary btn-sm" href={href}><T k="view_itinerary" /> <Icon name="arrow-right" /></Link>
           ) : (
             <>
               <div className="pkg-price">
