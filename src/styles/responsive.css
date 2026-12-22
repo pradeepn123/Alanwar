@@ -106,11 +106,6 @@
   .footer-brand { grid-column: 1 / -1; }
 
   .detail-header { flex-direction: column; align-items: flex-start; }
-  .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 120px; }
-  .gallery .g-main { grid-column: 1 / -1; grid-row: auto; }
-  .gallery[data-count='3'] { grid-template-columns: 1fr 1fr; }
-  .gallery[data-count='1'] { grid-template-rows: 240px; }
-  .gallery figure:nth-child(n + 4) { display: none; }
   .detail-tabs { top: var(--nav-h); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
   .highlights, .incl-grid, .route, .itin-photos { grid-template-columns: minmax(0, 1fr); }
   .itin-photos img:nth-child(2) { display: none; }

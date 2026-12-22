@@ -27,7 +27,6 @@ body:has(.modal[open]) { overflow: hidden; }
   box-shadow: var(--shadow-lg);
   animation: modalRise 0.4s var(--ease);
 }
-.modal-card--wide { width: min(1080px, 100%); }
 @keyframes modalFade { from { opacity: 0; } }
 @keyframes modalRise { from { transform: translateY(16px) scale(0.98); } }
 .modal-close {

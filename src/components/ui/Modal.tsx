@@ -7,7 +7,7 @@ type ModalProps = {
   open: boolean;
   onClose: () => void;
   label: string;
-  size?: 'md' | 'wide' | 'split';
+  size?: 'md' | 'split' | 'full';
   children: ReactNode;
 };
 

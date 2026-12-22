@@ -26,7 +26,7 @@ public/images/
 
 ## Common edits
 
-- **Add a package:** add an entry to `src/data/packages.ts`. Its page, search results and counts update themselves. Give it a `gallery` of one, three or five photos.
+- **Add a package:** add an entry to `src/data/packages.ts`. Its page, search results and counts update themselves. Its `gallery` can hold any number of photos; the desktop grid shows the first five and the viewer shows them all.
 - **Add a day-by-day programme:** copy `src/data/itineraries/oman-experience.ts` and set it as the package's `details`. Without one, the page offers the itinerary on request.
 - **Change the search dropdown:** edit the regions and cities in `src/data/locations.ts`. Package counts update themselves.
 - **Change contact details:** `src/data/site.ts`.
