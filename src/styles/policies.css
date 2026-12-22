@@ -1,0 +1,38 @@
+/* Policies --------------------------------------------- */
+.policy-page { padding-block: var(--s7) var(--section-y); }
+.policy-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--s6); align-items: start; }
+.policy-sidebar { position: sticky; top: calc(var(--nav-h) + var(--s5)); display: grid; gap: var(--s4); }
+.policy-nav { display: grid; gap: var(--s1); padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; }
+.policy-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-sm);
+  text-align: start;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+.policy-nav-btn i { width: 18px; text-align: center; color: var(--muted); }
+.policy-nav-btn:hover { background: var(--sand); color: var(--ink); }
+.policy-nav-btn.active { background: var(--teal-50); color: var(--teal-600); }
+.policy-nav-btn.active i { color: var(--teal); }
+.help-card { padding: var(--s5); border-radius: var(--r-md); background: var(--brand); color: rgba(255, 255, 255, 0.82); font-size: 0.9375rem; }
+.help-card h4 { color: #fff; }
+.help-card p { margin-top: var(--s1); font-size: 0.8125rem; letter-spacing: 0.04em; }
+.help-card ul { display: grid; gap: var(--s3); margin-top: var(--s4); }
+.help-card a:hover { color: var(--gold); }
+.help-card i { color: var(--gold); width: 18px; margin-inline-end: var(--s2); }
+
+.policy-card { padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; }
+.policy-doc-header { padding-bottom: var(--s5); margin-bottom: var(--s5); border-bottom: 1px solid var(--line); }
+.policy-doc-header h2 { margin-top: var(--s3); }
+.policy-updated { display: inline-flex; align-items: center; gap: var(--s2); margin-top: var(--s3); font-size: 0.875rem; color: var(--muted); }
+.policy-section + .policy-section { margin-top: var(--s6); }
+.policy-section h3 { font-size: 1.125rem; margin-bottom: var(--s3); }
+.policy-section p, .policy-section li { color: var(--text); }
+.policy-section ul { display: grid; gap: var(--s3); padding-inline-start: var(--s5); list-style: disc; }
+.policy-section li::marker { color: var(--teal); }
+.policy-section strong { color: var(--ink); }

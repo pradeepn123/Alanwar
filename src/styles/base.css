@@ -1,0 +1,51 @@
+/* Base -------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+[dir='rtl'] body { font-family: var(--font-ar); }
+[dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3 { font-family: var(--font-ar); font-weight: 800; letter-spacing: 0; }
+
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+ul { list-style: none; }
+
+h1, h2, h3, h4, h5 {
+  color: var(--ink);
+  line-height: 1.15;
+  font-weight: 700;
+}
+h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+h2 { font-size: clamp(2rem, 3.4vw, 2.75rem); }
+h3 { font-size: 1.125rem; letter-spacing: -0.01em; }
+h4 { font-size: 1.0625rem; }
+p { max-width: 68ch; }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}

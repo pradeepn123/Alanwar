@@ -1,0 +1,71 @@
+/* Modal & forms ---------------------------------------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: var(--s4);
+  color: inherit;
+  background: rgba(7, 31, 40, 0.6);
+  backdrop-filter: blur(6px);
+}
+.modal[open] { display: grid; place-items: center; animation: modalFade 0.25s ease; }
+.modal::backdrop { background: transparent; }
+body:has(.modal[open]) { overflow: hidden; }
+.modal-card {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100svh - 32px);
+  overflow-y: auto;
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+  animation: modalRise 0.4s var(--ease);
+}
+.modal-card--wide { width: min(1080px, 100%); }
+@keyframes modalFade { from { opacity: 0; } }
+@keyframes modalRise { from { transform: translateY(16px) scale(0.98); } }
+.modal-close {
+  position: absolute;
+  top: var(--s4);
+  inset-inline-end: var(--s4);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--sand);
+  color: var(--ink);
+  transition: background 0.2s;
+}
+.modal-close:hover { background: var(--line); }
+.modal-card h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.875rem; margin-top: var(--s2); }
+.modal-sub { margin-top: var(--s2); color: var(--muted); font-size: 0.9375rem; }
+.modal-summary { margin-top: var(--s4); padding: var(--s4); border-radius: var(--r-sm); background: var(--teal-50); }
+.modal-summary strong { display: block; color: var(--ink); line-height: 1.4; }
+.modal-summary span { font-size: 0.8125rem; color: var(--teal-600); font-weight: 600; }
+.form { display: grid; gap: var(--s4); margin-top: var(--s5); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.form-row-3 { display: grid; grid-template-columns: 100px 1fr 1fr; gap: var(--s3); }
+.form-row-phone { display: grid; grid-template-columns: 110px 1fr; gap: var(--s3); }
+.form label, .form-label { display: block; font-size: 0.8125rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+select.input { appearance: none; -webkit-appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2312262e' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; padding-inline-end: 32px; }
+[dir='rtl'] select.input { background-position: left 14px center; }
+.modal-success { text-align: center; padding: var(--s6) 0 var(--s2); }
+.modal-success i { font-size: 3rem; color: var(--teal); }
+.modal-success h4 { margin-top: var(--s4); font-size: 1.375rem; }
+.modal-success p { margin: var(--s2) auto 0; color: var(--muted); }
+.form-error {
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-sm);
+  background: #fdf0ec;
+  color: #9c3a1e;
+  font-size: 0.875rem;
+}
+.form-error a { font-weight: 700; text-decoration: underline; }
+[dir='rtl'] .modal-card h3 { font-family: var(--font-ar); font-weight: 800; }

@@ -1,0 +1,81 @@
+/* Destinations ------------------------------------------ */
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 230px;
+  gap: var(--s5);
+}
+.dest-tile {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--s5);
+}
+.dest-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.9s var(--ease);
+}
+.dest-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(7, 31, 40, 0.8) 0%, rgba(7, 31, 40, 0.1) 55%, transparent 100%);
+}
+.dest-tile:hover img { transform: scale(1.08); }
+.dest-tile h3 { color: #fff; font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; }
+.dest-tile p { font-size: 0.875rem; color: rgba(255, 255, 255, 0.82); }
+.dest-tile .dest-count {
+  direction: ltr;
+  unicode-bidi: isolate;
+  position: absolute;
+  top: var(--s4);
+  inset-inline-end: var(--s4);
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.dest-arrow {
+  position: absolute;
+  bottom: var(--s5);
+  inset-inline-end: var(--s5);
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--brand);
+  transform: translateY(8px);
+  opacity: 0;
+  transition: all 0.35s var(--ease);
+}
+.dest-tile:hover .dest-arrow { transform: none; opacity: 1; }
+.dest-info { width: 100%; padding-inline-end: 52px; }
+.dest-tile--xl { grid-column: span 2; grid-row: span 2; }
+.dest-tile--xl h3 { font-size: 2.25rem; }
+.dest-tile--wide { grid-column: span 2; }
+.dest-tile--cta {
+  background: linear-gradient(135deg, var(--teal) 0%, var(--brand) 100%);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.dest-tile--cta::after { display: none; }
+.dest-tile--cta i.big { font-size: 1.75rem; color: var(--gold); }
+.dest-tile--cta p { margin-top: var(--s2); max-width: 36ch; }
+[dir='rtl'] .dest-tile h3 { font-family: var(--font-ar); font-weight: 800; }

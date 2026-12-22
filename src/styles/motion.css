@@ -1,0 +1,19 @@
+/* Motion ----------------------------------------------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.reveal[data-visible] { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: 0.08s; }
+.reveal-d2 { transition-delay: 0.16s; }
+.reveal-d3 { transition-delay: 0.24s; }
+
+.hero-anim { opacity: 0; transform: translateY(24px); animation: heroIn 0.9s var(--ease) forwards; }
+.hero-anim:nth-child(2) { animation-delay: 0.1s; }
+.hero-anim:nth-child(3) { animation-delay: 0.2s; }
+.hero-anim:nth-child(4) { animation-delay: 0.3s; }
+.hero-anim:nth-child(5) { animation-delay: 0.4s; }
+.hero-feature.hero-anim { animation-delay: 0.5s; }
+@keyframes heroIn { to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal, .hero-anim { opacity: 1; transform: none; }
+}
