@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { useAccount, useCurrency, useLanguage } from '@/hooks/use-preferences';
+import { useAccount } from '@/hooks/use-account';
+import { useCurrency } from '@/hooks/use-preferences';
 import { formatPrice } from '@/lib/currency';
 import type { Trip } from '@/hooks/use-trip';
 import { formatDate, formatMonth } from '@/lib/dates';
@@ -22,7 +23,6 @@ function splitPhone(saved = '') {
 export function PackageInquiryForm({ packageName, trip }: { packageName: string; trip: TripSelection }) {
   const { currency } = useCurrency();
   const { account } = useAccount();
-  const { language } = useLanguage();
   const [first = '', ...rest] = account?.name.split(' ') ?? [];
   const [name, setName] = useState({ title: 'Mr', first, last: rest.join(' ') });
   const [phone, setPhone] = useState(() => splitPhone(account?.phone));
@@ -39,7 +39,7 @@ export function PackageInquiryForm({ packageName, trip }: { packageName: string;
           {trip.travelDate ? formatDate(trip.travelDate) : flexibleMonth ? `Flexible in ${flexibleMonth}` : 'Travel date not selected'} • {travellers} • Total {total}
         </span>
       </div>
-      <InquiryForm packageName={packageName} submitLabel="Submit inquiry" trip={{ travellers: describeTravellers(trip, language), month: trip.month, totalUsd: trip.totalUsd }}>
+      <InquiryForm packageName={packageName} submitLabel="Submit inquiry" trip={{ travellers: { en: travellers, ar: describeTravellers(trip, 'ar') }, month: trip.month, totalUsd: trip.totalUsd }}>
         <input type="hidden" name="travelDate" value={trip.travelDate} />
         <input type="hidden" name="flexibleMonth" value={flexibleMonth} />
         <input type="hidden" name="travellers" value={travellers} />

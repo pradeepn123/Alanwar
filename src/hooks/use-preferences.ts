@@ -7,17 +7,12 @@ import type { Currency } from '@/lib/currency';
 import { createPersistentStore, type PersistentStore } from '@/lib/persistent-store';
 
 export type Language = 'en' | 'ar';
-/** `name` and `phone` are empty when only the email is known. Accounts saved before phone was added lack it. */
-export type Account = { name: string; email: string; phone?: string };
 
 const isLanguage = (v: unknown): v is Language => v === 'en' || v === 'ar';
 const isCurrency = (v: unknown): v is Currency => v === 'OMR' || v === 'USD';
-const isAccount = (v: unknown): v is Account | null =>
-  v === null || (typeof v === 'object' && 'name' in v && 'email' in v && typeof v.name === 'string' && typeof v.email === 'string' && (!('phone' in v) || typeof v.phone === 'string'));
 
 const languageStore = createPersistentStore<Language>('alanwar.language', 'en', isLanguage);
 const currencyStore = createPersistentStore<Currency>('alanwar.currency', 'OMR', isCurrency);
-const accountStore = createPersistentStore<Account | null>('alanwar.account', null, isAccount);
 
 function useStore<T>(store: PersistentStore<T>) {
   return [useSyncExternalStore(store.subscribe, store.get, store.getServer), store.set] as const;
@@ -32,9 +27,4 @@ export function useLanguage() {
 export function useCurrency() {
   const [currency, setCurrency] = useStore(currencyStore);
   return { currency, setCurrency };
-}
-
-export function useAccount() {
-  const [account, setAccount] = useStore(accountStore);
-  return { account, setAccount };
 }

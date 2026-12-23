@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { HelpCard } from '@/components/ui/HelpCard';
 import { Icon } from '@/components/ui/Icon';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { T } from '@/components/ui/T';
 import { policies } from '@/data/policies';
-import { site, whatsappUrl } from '@/data/site';
+import { site } from '@/data/site';
 
 export const dynamicParams = false;
 
@@ -42,15 +43,7 @@ export default async function PolicyPage({ params }: PageProps<'/policies/[slug]
                 </Link>
               ))}
             </nav>
-            <div className="help-card">
-              <h4>Need assistance?</h4>
-              <p>{site.legalName}</p>
-              <ul>
-                <li><a href={`mailto:${site.email}`}><Icon name="envelope" variant="regular" />{site.email}</a></li>
-                <li><a href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" variant="brands" /><bdi>{site.phone}</bdi></a></li>
-                <li><Icon name="location-dot" />Sultanate of Oman</li>
-              </ul>
-            </div>
+            <HelpCard />
           </aside>
           <article className="policy-card">
             <div className="policy-doc-header">

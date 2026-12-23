@@ -4,18 +4,9 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { site } from '@/data/site';
-import { useCurrency, useLanguage } from '@/hooks/use-preferences';
-import { formatPrice } from '@/lib/currency';
-import { formatFullDate, formatMonth, todayIso } from '@/lib/dates';
-import type { Voucher } from '@/lib/voucher';
-
-export type VoucherTrip = {
-  travellers: string;
-  /** YYYY-MM, used when no exact date was picked. */
-  month?: string | null;
-  /** Total for everyone travelling, when the visitor came from a package page. */
-  totalUsd?: number;
-};
+import { useEnquirySummary } from '@/hooks/use-enquiry-summary';
+import { useLanguage } from '@/hooks/use-preferences';
+import type { Enquiry } from '@/lib/enquiries';
 
 type FieldProps = { icon: string; variant?: 'solid' | 'regular' | 'brands'; label: string; wide?: boolean; children: ReactNode };
 
@@ -28,20 +19,11 @@ function Field({ icon, variant = 'regular', label, wide, children }: FieldProps)
   );
 }
 
-export function InquiryVoucher({ voucher, trip }: { voucher: Voucher; trip: VoucherTrip }) {
-  const { language, t } = useLanguage();
-  const { currency } = useCurrency();
+export function InquiryVoucher({ enquiry }: { enquiry: Enquiry }) {
+  const { t } = useLanguage();
+  const { travelDate, price, travellers, issuedOn } = useEnquirySummary(enquiry);
+  const { voucher } = enquiry;
   const { package: pkg } = voucher;
-
-  let travelDate: string = t('voucher_date_open');
-  if (voucher.travelDate) travelDate = formatFullDate(voucher.travelDate, language);
-  else if (trip.month) travelDate = `${t('flexible_in')} ${formatMonth(trip.month, language)}`;
-
-  let price = { label: t('voucher_pricing'), value: t('voucher_quote') };
-  if (trip.totalUsd !== undefined) price = { label: t('voucher_total'), value: formatPrice(trip.totalUsd, currency) };
-  else if (pkg.priceUsd !== undefined) {
-    price = { label: t('voucher_from'), value: `${formatPrice(pkg.priceUsd, currency)} ${t('per_person')}` };
-  }
 
   return (
     <div className="voucher">
@@ -85,8 +67,8 @@ export function InquiryVoucher({ voucher, trip }: { voucher: Voucher; trip: Vouc
           <Field icon="whatsapp" variant="brands" label={t('voucher_phone')}><strong dir="ltr">{voucher.phone}</strong></Field>
           <Field icon="envelope" label={t('voucher_email')}>{voucher.email}</Field>
           <Field icon="calendar" label={t('f_date')}>{travelDate}</Field>
-          <Field icon="user-group" variant="solid" label={t('f_travellers')}>{trip.travellers}</Field>
-          <Field icon="clock" label={t('voucher_issued')}>{formatFullDate(todayIso(), language)}</Field>
+          <Field icon="user-group" variant="solid" label={t('f_travellers')}>{travellers}</Field>
+          <Field icon="clock" label={t('voucher_issued')}>{issuedOn}</Field>
           {voucher.message && <Field icon="note-sticky" label={t('voucher_message')} wide>{voucher.message}</Field>}
         </dl>
 

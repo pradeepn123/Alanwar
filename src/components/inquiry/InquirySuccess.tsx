@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { useLanguage } from '@/hooks/use-preferences';
-import type { Voucher } from '@/lib/voucher';
-import { InquiryVoucher, type VoucherTrip } from './InquiryVoucher';
+import type { Enquiry } from '@/lib/enquiries';
+import { InquiryVoucher } from './InquiryVoucher';
 
 /** How long the thank-you message stands alone before the voucher appears under it. */
 const VOUCHER_DELAY_MS = 2500;
 
-export function InquirySuccess({ voucher, trip }: { voucher: Voucher; trip: VoucherTrip }) {
+export function InquirySuccess({ enquiry }: { enquiry: Enquiry }) {
   const { t } = useLanguage();
   const [showVoucher, setShowVoucher] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -31,9 +31,9 @@ export function InquirySuccess({ voucher, trip }: { voucher: Voucher; trip: Vouc
         {!showVoucher && (
           <span className="voucher-loading"><Icon name="spinner" className="fa-spin" /> {t('voucher_loading')}</span>
         )}
-        {showVoucher && <span className="sr-only">{t('voucher_title')}: {voucher.reference}</span>}
+        {showVoucher && <span className="sr-only">{t('voucher_title')}: {enquiry.voucher.reference}</span>}
       </div>
-      {showVoucher && <InquiryVoucher voucher={voucher} trip={trip} />}
+      {showVoucher && <InquiryVoucher enquiry={enquiry} />}
     </div>
   );
 }

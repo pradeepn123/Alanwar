@@ -13,7 +13,8 @@ import { PackagesMenu } from './PackagesMenu';
 import { TopBar } from './TopBar';
 
 export function SiteHeader() {
-  const isHome = usePathname() === '/';
+  const pathname = usePathname();
+  const isHome = pathname === '/';
   const scrolled = useScrolledPast(24);
   const [menuOpen, setMenuOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
@@ -46,7 +47,7 @@ export function SiteHeader() {
             <Link href="/" className={isHome ? 'active' : undefined} aria-current={isHome ? 'page' : undefined} onClick={closeMenu}>
               {t('nav_home')}
             </Link>
-            <PackagesMenu active={!isHome} onNavigate={closeMenu} />
+            <PackagesMenu active={pathname.startsWith('/packages')} onNavigate={closeMenu} />
             <Link href="/#destinations" onClick={closeMenu}>{t('nav_dest')}</Link>
             <Link href="/#about" onClick={closeMenu}>{t('nav_about')}</Link>
             <a href="#contact" onClick={closeMenu}>{t('nav_contact')}</a>

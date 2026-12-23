@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { DatePicker } from '@/components/ui/DatePicker';
-import { useAccount, useLanguage, type Language } from '@/hooks/use-preferences';
+import { useLanguage, type Language } from '@/hooks/use-preferences';
+import { useAccount } from '@/hooks/use-account';
 import { useTrip } from '@/hooks/use-trip';
 import { formatMonth } from '@/lib/dates';
 import { countTravellers, describeTravellers, MAX_TRAVELLERS } from '@/lib/travellers';
@@ -26,7 +27,7 @@ export function CustomTripForm({ packageName }: { packageName: string }) {
     <>
       <h3>{t('inquiry_title')}</h3>
       <p className="modal-sub">{t('plan_sub')}</p>
-      <InquiryForm packageName={packageName} submitLabel={t('inquiry_submit')} trip={{ travellers: travellersIn(language), month: trip.month }}>
+      <InquiryForm packageName={packageName} submitLabel={t('inquiry_submit')} trip={{ travellers: { en: travellersIn('en'), ar: travellersIn('ar') }, month: trip.month }}>
         <input type="hidden" name="name" value={`${name.first} ${name.last}`} />
         <input type="hidden" name="travellers" value={travellersIn('en')} />
         <div>

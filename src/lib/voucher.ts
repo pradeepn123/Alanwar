@@ -4,6 +4,8 @@ import { packages } from '@/data/packages';
 import { longDuration } from './packages';
 
 export type VoucherPackage = {
+  /** Missing for custom trips, which have no page. */
+  slug?: string;
   title: string;
   image: string;
   location: string;
@@ -32,6 +34,7 @@ export function voucherPackage(title: string): VoucherPackage {
   const pkg = packages.find((candidate) => candidate.title === title);
   if (!pkg) return customPackage;
   return {
+    slug: pkg.slug,
     title: pkg.title,
     image: pkg.image,
     location: pkg.location,

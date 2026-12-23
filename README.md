@@ -14,8 +14,8 @@ npm run typecheck
 
 ```
 src/
-  app/          Routes: /, /packages, /packages/[slug], /policies/[slug]; server action in actions/
-  components/   layout/ home/ packages/ package-details/ inquiry/ ui/
+  app/          Routes: /, /packages, /packages/[slug], /policies/[slug], /account; server action in actions/
+  components/   layout/ home/ packages/ package-details/ inquiry/ account/ ui/
   data/         All content: packages, itineraries, policies, homepage, contact details
   hooks/        Language, currency and account (saved in the browser)
   i18n/         English and Arabic strings
@@ -35,5 +35,5 @@ public/images/
 ## Before going live
 
 - Set `INQUIRY_WEBHOOK_URL` (see `.env.example`). Until then, production inquiries show an error with a WhatsApp link.
-- Replace the placeholder functions in `src/lib/auth.ts` with a real service. `authenticate()` does not check passwords. `requestPasswordReset()` and `resetPassword()` only pretend to work in development and show an error in production.
+- Accounts (`src/lib/accounts.ts`) and sent enquiries (`src/lib/enquiries.ts`) are saved in the visitor's browser only. They don't sync between devices and there is no admin view. Connect a database and auth service there for that, and for password reset emails.
 - Add the social media links in `src/data/site.ts`.

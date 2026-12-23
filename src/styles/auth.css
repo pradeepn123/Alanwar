@@ -43,17 +43,20 @@
 .account-head { padding: var(--s4); background: var(--sand); }
 .account-head strong, .account-head small { display: block; overflow: hidden; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
 .account-head small { font-size: 0.8125rem; color: var(--muted); }
-.account-signout {
+.account-link, .account-signout {
+  display: block;
   width: 100%;
   padding: var(--s3) var(--s4);
-  border-top: 1px solid var(--line);
   text-align: start;
   font-size: 0.875rem;
   font-weight: 700;
   color: var(--ink);
 }
+.account-signout { border-top: 1px solid var(--line); }
+.account-link i, .account-signout i { width: 18px; text-align: center; }
+.account-link i { margin-inline-end: var(--s2); color: var(--teal); }
 .account-signout i { margin-inline-end: var(--s2); color: var(--muted); }
-.account-signout:hover { background: var(--sand); }
+.account-link:hover, .account-signout:hover { background: var(--sand); }
 
 /* Sign-in popup */
 .modal-card--split { width: min(880px, 100vw - 32px); padding: 0; }

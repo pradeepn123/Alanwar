@@ -2,28 +2,20 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState, useTransition, type FormEvent } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { site } from '@/data/site';
-import { useAccount, useLanguage } from '@/hooks/use-preferences';
+import { useAccountForm } from '@/hooks/use-account-form';
+import { useLanguage } from '@/hooks/use-preferences';
 import type { TranslationKey } from '@/i18n/en';
-import {
-  AUTH_FIELDS,
-  authenticate,
-  CODE_LENGTH,
-  latinDigits,
-  requestPasswordReset,
-  RESET_IS_DEMO,
-  resetPassword,
-  validateAuth,
-  type AuthErrors,
-  type AuthField as FieldName,
-  type AuthMode,
-  type AuthValues,
-} from '@/lib/auth';
+import { requestPasswordReset, RESET_IS_DEMO, resetPassword, signIn, signUp } from '@/lib/accounts';
+import { CODE_LENGTH, latinDigits, type AuthMode } from '@/lib/auth';
 import { AuthField } from './AuthField';
+import { usePasswordReveal } from './usePasswordReveal';
 
 const benefits: { icon: string; text: TranslationKey }[] = [
+  { icon: 'ticket', text: 'auth_benefit_track' },
   { icon: 'bolt', text: 'auth_benefit_forms' },
   { icon: 'headset', text: 'auth_benefit_support' },
 ];
@@ -37,77 +29,40 @@ const text: Record<AuthMode, { title: TranslationKey; sub: TranslationKey; submi
 
 export function AuthPanel({ onClose }: { onClose: () => void }) {
   const { t } = useLanguage();
-  const { setAccount } = useAccount();
+  const router = useRouter();
+  const inAccount = usePathname().startsWith('/account');
   const [mode, setMode] = useState<AuthMode>('signin');
-  const [values, setValues] = useState<AuthValues>({ name: '', email: '', phone: '', code: '', password: '', confirm: '' });
-  const [errors, setErrors] = useState<AuthErrors>({});
-  const [formError, setFormError] = useState<TranslationKey | null>(null);
-  const [notice, setNotice] = useState<TranslationKey | null>(null);
-  const [showPassword, setShowPassword] = useState(false);
-  const [pending, startTransition] = useTransition();
-  const form = useRef<HTMLFormElement>(null);
+  const { values, field, reset, validate, run, pending, formError, notice, setNotice, formRef } = useAccountForm();
+  const { type: passwordType, reveal, hide } = usePasswordReveal();
 
   // The control that was clicked is gone after a step change, so move focus to the new step.
   useEffect(() => {
-    form.current?.querySelector('input')?.focus();
-  }, [mode]);
+    formRef.current?.querySelector('input')?.focus();
+  }, [mode, formRef]);
 
   function switchMode(next: AuthMode, message: TranslationKey | null = null) {
     setMode(next);
-    setValues({ ...values, code: '', password: '', confirm: '' });
-    setErrors({});
-    setFormError(null);
-    setNotice(message);
-    setShowPassword(false);
-  }
-
-  function field(name: FieldName) {
-    return {
-      name,
-      value: values[name],
-      error: errors[name] && t(errors[name]),
-      onChange: (value: string) => {
-        setValues({ ...values, [name]: value });
-        setErrors({ ...errors, [name]: undefined });
-      },
-    };
-  }
-
-  function run(task: () => Promise<TranslationKey | null>) {
-    setFormError(null);
-    setNotice(null);
-    startTransition(async () => {
-      try {
-        setFormError(await task());
-      } catch {
-        setFormError('err_auth');
-      }
-    });
+    reset(message);
+    hide();
   }
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    const found = validateAuth(mode, values);
-    setErrors(found);
-    const firstInvalid = AUTH_FIELDS[mode].find((name) => found[name]);
-    if (firstInvalid) {
-      form.current?.querySelector<HTMLInputElement>(`[name="${firstInvalid}"]`)?.focus();
-      return;
-    }
+    if (!validate(mode)) return;
     run(async () => {
       if (mode === 'forgot') {
-        const result = await requestPasswordReset(values.email.trim());
+        const result = await requestPasswordReset(values.email);
         if (!result.ok) return result.error;
         switchMode('reset');
       } else if (mode === 'reset') {
-        const result = await resetPassword(values);
+        const result = await resetPassword(values.email, values.password);
         if (!result.ok) return result.error;
         switchMode('signin', 'auth_reset_done');
       } else {
-        const result = await authenticate(mode, values);
+        const result = await (mode === 'signup' ? signUp(values) : signIn(values.email, values.password));
         if (!result.ok) return result.error;
-        setAccount(result.account);
         onClose();
+        if (!inAccount) router.push('/account');
       }
       return null;
     });
@@ -115,18 +70,12 @@ export function AuthPanel({ onClose }: { onClose: () => void }) {
 
   const resend = () =>
     run(async () => {
-      const result = await requestPasswordReset(values.email.trim());
+      const result = await requestPasswordReset(values.email);
       if (!result.ok) return result.error;
       setNotice('auth_resent');
       return null;
     });
 
-  const passwordType = showPassword ? 'text' : 'password';
-  const reveal = (
-    <button type="button" className="auth-reveal" aria-label={t(showPassword ? 'auth_hide' : 'auth_show')} onClick={() => setShowPassword(!showPassword)}>
-      <Icon name={showPassword ? 'eye-slash' : 'eye'} variant="regular" />
-    </button>
-  );
   const newPasswordFields = (
     <div className="auth-row">
       <AuthField label={t(mode === 'reset' ? 'auth_new_password' : 'auth_password')} icon="lock" type={passwordType} autoComplete="new-password" hint={t('auth_password_hint')} action={reveal} {...field('password')} />
@@ -155,7 +104,7 @@ export function AuthPanel({ onClose }: { onClose: () => void }) {
           {mode === 'reset' && <> <bdi className="auth-email">{values.email.trim()}</bdi></>}
         </p>
 
-        <form className="auth-form" ref={form} onSubmit={handleSubmit} noValidate>
+        <form className="auth-form" ref={formRef} onSubmit={handleSubmit} noValidate>
           {notice && <p className="form-note" role="status">{t(notice)}</p>}
           {mode === 'signin' && (
             <>

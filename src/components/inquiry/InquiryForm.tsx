@@ -3,17 +3,19 @@
 import { useState, useTransition, type FormEvent, type ReactNode } from 'react';
 import { submitInquiry } from '@/app/actions/inquiry';
 import { whatsappUrl } from '@/data/site';
-import type { Voucher } from '@/lib/voucher';
+import { useAccount } from '@/hooks/use-account';
+import { todayIso } from '@/lib/dates';
+import { saveEnquiry, type Enquiry, type EnquiryTrip } from '@/lib/enquiries';
 import { Captcha } from './Captcha';
 import { InquirySuccess } from './InquirySuccess';
-import type { VoucherTrip } from './InquiryVoucher';
 
-type InquiryFormProps = { packageName: string; submitLabel: string; trip: VoucherTrip; children: ReactNode };
+type InquiryFormProps = { packageName: string; submitLabel: string; trip: EnquiryTrip; children: ReactNode };
 
 /** Submission, error and success handling shared by both inquiry forms. */
 export function InquiryForm({ packageName, submitLabel, trip, children }: InquiryFormProps) {
   const [status, setStatus] = useState<'idle' | 'invalid' | 'unavailable'>('idle');
-  const [voucher, setVoucher] = useState<Voucher | null>(null);
+  const { account } = useAccount();
+  const [sent, setSent] = useState<Enquiry | null>(null);
   const [captchaReady, setCaptchaReady] = useState(false);
   // Counts captchas the server turned down; each one puts a fresh captcha in the form.
   const [captchaRejections, setCaptchaRejections] = useState(0);
@@ -26,7 +28,9 @@ export function InquiryForm({ packageName, submitLabel, trip, children }: Inquir
       try {
         const result = await submitInquiry(formData);
         if (result.ok) {
-          setVoucher(result.voucher);
+          const enquiry = { voucher: result.voucher, trip, issuedOn: todayIso(), owner: account?.id ?? null };
+          saveEnquiry(enquiry);
+          setSent(enquiry);
         } else if (result.reason === 'captcha') {
           setStatus('idle');
           setCaptchaReady(false);
@@ -40,7 +44,7 @@ export function InquiryForm({ packageName, submitLabel, trip, children }: Inquir
     });
   }
 
-  if (voucher) return <InquirySuccess voucher={voucher} trip={trip} />;
+  if (sent) return <InquirySuccess enquiry={sent} />;
 
   return (
     <form className="form" onSubmit={handleSubmit}>
