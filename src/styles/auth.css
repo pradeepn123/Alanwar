@@ -56,8 +56,7 @@
 .account-signout:hover { background: var(--sand); }
 
 /* Sign-in popup */
-.modal-card--split { width: min(880px, 100%); padding: 0; }
-.modal-card--split .modal-close { z-index: 1; }
+.modal-card--split { width: min(880px, 100vw - 32px); padding: 0; }
 .auth { display: grid; grid-template-columns: 5fr 6fr; min-height: 580px; }
 .auth-aside {
   position: relative;

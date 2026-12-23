@@ -35,11 +35,12 @@ export function Modal({ open, onClose, label, size = 'md', children }: ModalProp
       onClick={(event) => event.target === event.currentTarget && onClose()}
     >
       {open && (
-        <div className={`modal-card${size === 'md' ? '' : ` modal-card--${size}`}`}>
+        <div className="modal-frame">
+          {/* Outside the card, so it stays put while the card scrolls. */}
           <button type="button" className="modal-close" aria-label="Close" onClick={onClose}>
             <Icon name="xmark" />
           </button>
-          {children}
+          <div className={`modal-card${size === 'md' ? '' : ` modal-card--${size}`}`}>{children}</div>
         </div>
       )}
     </dialog>

@@ -78,9 +78,11 @@
 
 /* Full-screen viewer ------------------------------------- */
 .modal:has(.modal-card--full) { padding: 0; background: rgba(7, 31, 40, 0.96); }
+/* The viewer fills the screen, so its close button stays inside the corner. */
+.modal-frame:has(.modal-card--full) { width: 100%; height: 100%; }
 .modal-card--full { width: 100%; height: 100%; max-height: none; padding: 0; border-radius: 0; background: none; box-shadow: none; overflow: hidden; }
-.modal-card--full .modal-close { z-index: 2; background: rgba(255, 255, 255, 0.14); color: #fff; }
-.modal-card--full .modal-close:hover { background: rgba(255, 255, 255, 0.28); }
+.modal-frame:has(.modal-card--full) .modal-close { top: var(--s4); inset-inline: auto var(--s4); z-index: 2; box-shadow: none; background: rgba(255, 255, 255, 0.14); color: #fff; }
+.modal-frame:has(.modal-card--full) .modal-close:hover { background: rgba(255, 255, 255, 0.28); }
 .modal-card--full :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 .viewer {

@@ -15,13 +15,14 @@ export type CaptchaCheck = 'valid' | 'wrong' | 'expired';
 type Usage = { tries: number; used: boolean; expires: number };
 
 // Route handlers and server actions are bundled separately, so what they share lives on globalThis.
-const shared = globalThis as typeof globalThis & { captcha?: { fallbackKey: string; usage: Map<string, Usage> } };
-const memory = (shared.captcha ??= { fallbackKey: randomBytes(32).toString('hex'), usage: new Map() });
+const shared = globalThis as typeof globalThis & { captchaUsage?: Map<string, Usage> };
+// Each copy of the site keeps its own list, so the try limit and single use apply per copy.
+const usage = (shared.captchaUsage ??= new Map());
 
 function sign(expires: string, nonce: string, code: string) {
-  // The webhook address is already secret and is the same on every server, so no extra setting is needed.
-  const key = process.env.INQUIRY_WEBHOOK_URL || memory.fallbackKey;
-  return createHmac('sha256', `captcha:${key}`).update(`${expires}.${nonce}.${code}`).digest('base64url');
+  const key = process.env.CAPTCHA_BUILD_KEY; // set in next.config.ts
+  if (!key) throw new Error('CAPTCHA_BUILD_KEY is missing');
+  return createHmac('sha256', key).update(`${expires}.${nonce}.${code}`).digest('base64url');
 }
 
 export async function createCaptcha() {
@@ -35,7 +36,6 @@ export async function createCaptcha() {
 }
 
 function usageOf(token: string, expires: number) {
-  const { usage } = memory;
   if (usage.size > 1000) {
     for (const [key, entry] of usage) if (entry.expires < Date.now()) usage.delete(key);
   }
@@ -48,7 +48,7 @@ export function checkCaptcha(token: string, answer: string): CaptchaCheck {
   const [expires = '', nonce = '', signature = ''] = token.split('.');
   if (!signature || !(Number(expires) > Date.now()) || Number(expires) > Date.now() + LIFETIME_MS) return 'expired';
 
-  const known = memory.usage.get(token);
+  const known = usage.get(token);
   if (known && (known.used || known.tries >= MAX_TRIES)) return 'expired';
 
   const expected = Buffer.from(sign(expires, nonce, latinDigits(answer).trim().toUpperCase()));

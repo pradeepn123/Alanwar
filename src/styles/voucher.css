@@ -1,5 +1,5 @@
 /* Inquiry voucher, shown after an inquiry is sent -------- */
-.modal-card:has(.modal-success) { width: min(640px, 100%); }
+.modal-card:has(.modal-success) { width: min(640px, 100vw - 32px); }
 .modal-card:has(.modal-success) > :is(.eyebrow, h3, .modal-sub, .modal-summary) { display: none; }
 .modal-success h4:focus { outline: 0; }
 
@@ -148,6 +148,7 @@
     overflow: visible;
     > :not(.modal[open]) { display: none; }
     .modal[open] { position: static; display: block; height: auto; padding: 0; background: none; backdrop-filter: none; }
+    .modal-frame { width: 100%; }
     .modal-card { width: 100%; max-height: none; overflow: visible; padding: 0; border-radius: 0; box-shadow: none; animation: none; }
     .modal-close, .modal-success > :not(.voucher), .voucher-actions { display: none; }
     .modal-success { padding: 0; }
