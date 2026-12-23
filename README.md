@@ -34,6 +34,6 @@ public/images/
 
 ## Before going live
 
-- Set `INQUIRY_WEBHOOK_URL` (see `.env.example`). Until then, production inquiries show an error with a WhatsApp link.
+- Set `RESEND_API_KEY` or `INQUIRY_WEBHOOK_URL` (see `.env.example`). Until then, production inquiries show an error with a WhatsApp link.
 - Accounts (`src/lib/accounts.ts`) and sent enquiries (`src/lib/enquiries.ts`) are saved in the visitor's browser only. They don't sync between devices and there is no admin view. Connect a database and auth service there for that, and for password reset emails.
 - Add the social media links in `src/data/site.ts`.
