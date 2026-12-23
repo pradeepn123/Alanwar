@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { DatePicker } from '@/components/ui/DatePicker';
-import { useAccount, useLanguage } from '@/hooks/use-preferences';
+import { useAccount, useLanguage, type Language } from '@/hooks/use-preferences';
 import { useTrip } from '@/hooks/use-trip';
 import { formatMonth } from '@/lib/dates';
 import { countTravellers, describeTravellers, MAX_TRAVELLERS } from '@/lib/travellers';
@@ -20,15 +20,15 @@ export function CustomTripForm({ packageName }: { packageName: string }) {
   const [chosenTotal, setChosenTotal] = useState<number | null>(null);
   const total = chosenTotal ?? tripTotal;
   // Keep the adult/child split from the search panel unless the visitor picks another number.
-  const travellers = total === tripTotal ? describeTravellers(trip) : countTravellers(total);
+  const travellersIn = (lang: Language) => (total === tripTotal ? describeTravellers(trip, lang) : countTravellers(total, lang));
 
   return (
     <>
       <h3>{t('inquiry_title')}</h3>
       <p className="modal-sub">{t('plan_sub')}</p>
-      <InquiryForm packageName={packageName} submitLabel={t('inquiry_submit')} successTitle="Shukran! Inquiry received">
+      <InquiryForm packageName={packageName} submitLabel={t('inquiry_submit')} trip={{ travellers: travellersIn(language), month: trip.month }}>
         <input type="hidden" name="name" value={`${name.first} ${name.last}`} />
-        <input type="hidden" name="travellers" value={travellers} />
+        <input type="hidden" name="travellers" value={travellersIn('en')} />
         <div>
           <label htmlFor="inqPackage">{t('f_package')}</label>
           <input className="input" id="inqPackage" value={packageName} readOnly />

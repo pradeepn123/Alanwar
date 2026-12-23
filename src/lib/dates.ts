@@ -51,6 +51,10 @@ export function formatDate(iso: string, language: Language = 'en', short = false
   });
 }
 
+/** For example "11 Feb 2027". */
+export const formatFullDate = (iso: string, language: Language = 'en') =>
+  toDate(iso).toLocaleDateString(LOCALES[language], { day: 'numeric', month: 'short', year: 'numeric' });
+
 /** The current month and the ones after it, as YYYY-MM. */
 export function upcomingMonths(count = 12) {
   const now = new Date();

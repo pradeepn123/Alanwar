@@ -45,6 +45,9 @@ export type HolidayPackage = {
   feature: string;
   /** Extra words the search box should match. */
   keywords: string;
+  /** One sentence and a few inclusions for the inquiry voucher. */
+  summary: string;
+  mainInclusions: string[];
   /** Full programme. Packages without one show an "on request" panel. */
   details?: PackageDetails;
 };

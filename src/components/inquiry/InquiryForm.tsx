@@ -2,14 +2,21 @@
 
 import { useState, useTransition, type FormEvent, type ReactNode } from 'react';
 import { submitInquiry } from '@/app/actions/inquiry';
-import { Icon } from '@/components/ui/Icon';
 import { whatsappUrl } from '@/data/site';
+import type { Voucher } from '@/lib/voucher';
+import { Captcha } from './Captcha';
+import { InquirySuccess } from './InquirySuccess';
+import type { VoucherTrip } from './InquiryVoucher';
 
-type InquiryFormProps = { packageName: string; submitLabel: string; successTitle: string; children: ReactNode };
+type InquiryFormProps = { packageName: string; submitLabel: string; trip: VoucherTrip; children: ReactNode };
 
 /** Submission, error and success handling shared by both inquiry forms. */
-export function InquiryForm({ packageName, submitLabel, successTitle, children }: InquiryFormProps) {
-  const [status, setStatus] = useState<'idle' | 'sent' | 'invalid' | 'unavailable'>('idle');
+export function InquiryForm({ packageName, submitLabel, trip, children }: InquiryFormProps) {
+  const [status, setStatus] = useState<'idle' | 'invalid' | 'unavailable'>('idle');
+  const [voucher, setVoucher] = useState<Voucher | null>(null);
+  const [captchaReady, setCaptchaReady] = useState(false);
+  // Counts captchas the server turned down; each one puts a fresh captcha in the form.
+  const [captchaRejections, setCaptchaRejections] = useState(0);
   const [pending, startTransition] = useTransition();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -18,27 +25,28 @@ export function InquiryForm({ packageName, submitLabel, successTitle, children }
     startTransition(async () => {
       try {
         const result = await submitInquiry(formData);
-        setStatus(result.ok ? 'sent' : result.reason);
+        if (result.ok) {
+          setVoucher(result.voucher);
+        } else if (result.reason === 'captcha') {
+          setStatus('idle');
+          setCaptchaReady(false);
+          setCaptchaRejections((count) => count + 1);
+        } else {
+          setStatus(result.reason);
+        }
       } catch {
         setStatus('unavailable');
       }
     });
   }
 
-  if (status === 'sent') {
-    return (
-      <div className="modal-success" role="status">
-        <Icon name="circle-check" />
-        <h4>{successTitle}</h4>
-        <p>Our Muscat travel specialist will send your tailored itinerary shortly.</p>
-      </div>
-    );
-  }
+  if (voucher) return <InquirySuccess voucher={voucher} trip={trip} />;
 
   return (
     <form className="form" onSubmit={handleSubmit}>
       <input type="hidden" name="package" value={packageName} />
       {children}
+      <Captcha key={captchaRejections} expired={captchaRejections > 0} onReadyChange={setCaptchaReady} />
       {status === 'invalid' && (
         <p className="form-error" role="alert">Please check your name, phone number and email, then try again.</p>
       )}
@@ -51,7 +59,7 @@ export function InquiryForm({ packageName, submitLabel, successTitle, children }
           instead.
         </p>
       )}
-      <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={pending}>
+      <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={pending || !captchaReady}>
         {pending ? 'Sending…' : submitLabel}
       </button>
     </form>

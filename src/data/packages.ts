@@ -23,6 +23,8 @@ export const packages: HolidayPackage[] = [
     categories: ['popular', 'city'],
     feature: 'Private Guide',
     keywords: 'jabal shams wahiba sands',
+    summary: 'Private 4x4 round tour across Muscat, Nizwa, Jabal Shams, Wahiba Sands desert camp, and the coastal town of Sur.',
+    mainInclusions: ['4★ / 5★ Hotels & Desert Camp', 'Private 4x4 & Airport Transfers', 'Daily Breakfast & Camp Dinner', 'English-Speaking Guide'],
     details: omanExperienceDetails,
   },
   {
@@ -39,6 +41,8 @@ export const packages: HolidayPackage[] = [
     categories: ['popular', 'city'],
     feature: 'City & Coast',
     keywords: 'city',
+    summary: 'A curated city & coastal escape covering Sultan Qaboos Grand Mosque, Mutrah Souq, and Old Muscat.',
+    mainInclusions: ['4★ / 5★ Muscat Hotel', 'Private Airport Transfers', 'Daily Breakfast', 'Half-Day City & Coast Tour'],
   },
   {
     slug: 'coastal-charms-of-salalah',
@@ -54,6 +58,8 @@ export const packages: HolidayPackage[] = [
     categories: ['beach', 'family'],
     feature: 'Boutique Resort',
     keywords: 'beach dhofar',
+    summary: 'Relax along Dhofar’s palm-fringed beaches, dramatic cliffs, and natural springs in southern Oman.',
+    mainInclusions: ['Boutique Beachfront Resort', 'Return Airport Transfers', 'Daily Breakfast', 'East & West Salalah Excursions'],
   },
   {
     slug: 'highlights-of-oman',
@@ -70,6 +76,8 @@ export const packages: HolidayPackage[] = [
     categories: ['popular', 'city'],
     feature: 'Eco-Lodge',
     keywords: 'culture',
+    summary: 'Discover Oman’s heritage forts, traditional souqs, and scenic mountain foothills on a compact cultural journey.',
+    mainInclusions: ['Hotel & Eco-Lodge Stay', 'Private Chauffeur Transfers', 'Daily Breakfast', 'Nizwa Fort & Souq Guided Visit'],
   },
   {
     slug: 'dubai-abu-dhabi-family-getaway',
@@ -90,6 +98,8 @@ export const packages: HolidayPackage[] = [
     categories: ['family', 'city'],
     feature: 'Family Resort',
     keywords: 'emirates',
+    summary: 'Family-friendly Emirates holiday featuring iconic landmarks, desert safari, and seamless UAE visa support.',
+    mainInclusions: ['Family Resort Accommodation', 'Airport & Intercity Transfers', 'UAE Visa Included', 'Dubai & Abu Dhabi City Tours'],
   },
   {
     slug: 'phuket-krabi-delights',
@@ -105,6 +115,8 @@ export const packages: HolidayPackage[] = [
     categories: ['beach', 'honeymoon'],
     feature: 'Full Board',
     keywords: 'asia',
+    summary: 'Turquoise Andaman bays, limestone islands, and sunset cruises designed for couples and beach lovers.',
+    mainInclusions: ['Beachfront Resort Stay', 'Island & Airport Transfers', 'Full Board Meals', 'Phi Phi Island Excursion'],
   },
   {
     slug: 'discover-singapore',
@@ -120,6 +132,8 @@ export const packages: HolidayPackage[] = [
     categories: ['city', 'family'],
     feature: 'Chauffeur',
     keywords: 'asia',
+    summary: 'An immersive week in Singapore exploring Gardens by the Bay, Sentosa Island, Marina Bay, and vibrant cultural quarters.',
+    mainInclusions: ['4★ / 5★ City Hotel', 'Private Chauffeur Transfers', 'Daily Breakfast', 'Guided City & Sentosa Passes'],
   },
   {
     slug: 'nooe-maldives-kunaavashi',
@@ -136,5 +150,7 @@ export const packages: HolidayPackage[] = [
     categories: ['beach', 'honeymoon'],
     feature: 'Overwater Villa',
     keywords: 'island',
+    summary: 'Unwind in an Indian Ocean overwater villa with crystal-clear lagoons, reef snorkelling, and speedboat transfers.',
+    mainInclusions: ['Overwater Villa Stay', 'Speedboat Airport Transfers', 'Daily Breakfast & Dinner', 'Snorkelling & Resort Access'],
   },
 ];

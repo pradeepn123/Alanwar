@@ -16,6 +16,7 @@
   transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
 }
 .btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.48; cursor: not-allowed; box-shadow: none; transform: none; }
 .btn-sm { --btn-h: 40px; padding-inline: 16px; font-size: 0.875rem; }
 .btn-lg { --btn-h: 56px; padding-inline: 28px; font-size: 1rem; }
 .btn-block { width: 100%; }
